@@ -1,0 +1,453 @@
+{
+ "seed": 20261228,
+ "now": "2027-01-05T09:00:00+08:00",
+ "rulesFile": {
+  "timezone_offset": "+08:00",
+  "open_hour": "08:00",
+  "close_hour": "22:00",
+  "slot_minutes": 30,
+  "max_duration_minutes": 180,
+  "cancel_window_minutes": 120,
+  "page_size_default": 10,
+  "page_size_max": 50
+ },
+ "venueCount": 6,
+ "venueNames": {
+  "v1": "滨河体育馆一号场",
+  "v2": "滨河体育馆二号场",
+  "v3": "梧桐街区球场",
+  "v4": "青枫社区馆",
+  "v5": "江畔运动中心 A 场",
+  "v6": "江畔运动中心 B 场"
+ },
+ "bookingCount": 40,
+ "sorted_ids": [
+  "b001",
+  "b002",
+  "b030",
+  "b038",
+  "b003",
+  "b016",
+  "b004",
+  "b031",
+  "b005",
+  "b006",
+  "b007",
+  "b008",
+  "b035",
+  "b019",
+  "b017",
+  "b009",
+  "b026",
+  "b010",
+  "b022",
+  "b036",
+  "b039",
+  "b037",
+  "b015",
+  "b021",
+  "b027",
+  "b034",
+  "b023",
+  "b011",
+  "b020",
+  "b028",
+  "b033",
+  "b025",
+  "b029",
+  "b013",
+  "b024",
+  "b040",
+  "b012",
+  "b032",
+  "b014",
+  "b018"
+ ],
+ "active_ids": [
+  "b001",
+  "b002",
+  "b030",
+  "b038",
+  "b003",
+  "b016",
+  "b004",
+  "b031",
+  "b005",
+  "b006",
+  "b008",
+  "b019",
+  "b017",
+  "b009",
+  "b026",
+  "b010",
+  "b022",
+  "b039",
+  "b021",
+  "b027",
+  "b034",
+  "b023",
+  "b011",
+  "b020",
+  "b028",
+  "b033",
+  "b025",
+  "b029",
+  "b013",
+  "b024",
+  "b040",
+  "b012",
+  "b032",
+  "b014",
+  "b018"
+ ],
+ "cancelled_ids": [
+  "b007",
+  "b035",
+  "b036",
+  "b037",
+  "b015"
+ ],
+ "tie_groups": {
+  "2027-01-05 09:30": [
+   "b002",
+   "b030",
+   "b038"
+  ],
+  "2027-01-09 10:30": [
+   "b021",
+   "b027"
+  ],
+  "2027-01-11 16:00": [
+   "b013",
+   "b024",
+   "b040"
+  ]
+ },
+ "page_slices": {
+  "p1_size10": {
+   "page": 1,
+   "pageSize": 10,
+   "effPageSize": 10,
+   "venue": null,
+   "date": null,
+   "status": null,
+   "total": 40,
+   "ids": [
+    "b001",
+    "b002",
+    "b030",
+    "b038",
+    "b003",
+    "b016",
+    "b004",
+    "b031",
+    "b005",
+    "b006"
+   ]
+  },
+  "p2_size10": {
+   "page": 2,
+   "pageSize": 10,
+   "effPageSize": 10,
+   "venue": null,
+   "date": null,
+   "status": null,
+   "total": 40,
+   "ids": [
+    "b007",
+    "b008",
+    "b035",
+    "b019",
+    "b017",
+    "b009",
+    "b026",
+    "b010",
+    "b022",
+    "b036"
+   ]
+  },
+  "p4_size10": {
+   "page": 4,
+   "pageSize": 10,
+   "effPageSize": 10,
+   "venue": null,
+   "date": null,
+   "status": null,
+   "total": 40,
+   "ids": [
+    "b033",
+    "b025",
+    "b029",
+    "b013",
+    "b024",
+    "b040",
+    "b012",
+    "b032",
+    "b014",
+    "b018"
+   ]
+  },
+  "p2_size3": {
+   "page": 2,
+   "pageSize": 3,
+   "effPageSize": 3,
+   "venue": null,
+   "date": null,
+   "status": null,
+   "total": 40,
+   "ids": [
+    "b038",
+    "b003",
+    "b016"
+   ]
+  },
+  "p1_size3": {
+   "page": 1,
+   "pageSize": 3,
+   "effPageSize": 3,
+   "venue": null,
+   "date": null,
+   "status": null,
+   "total": 40,
+   "ids": [
+    "b001",
+    "b002",
+    "b030"
+   ]
+  },
+  "venue_v1_size5": {
+   "page": 1,
+   "pageSize": 5,
+   "effPageSize": 5,
+   "venue": "v1",
+   "date": null,
+   "status": null,
+   "total": 8,
+   "ids": [
+    "b001",
+    "b006",
+    "b017",
+    "b009",
+    "b039"
+   ]
+  },
+  "date_0105_size10": {
+   "page": 1,
+   "pageSize": 10,
+   "effPageSize": 10,
+   "venue": null,
+   "date": "2027-01-05",
+   "status": null,
+   "total": 8,
+   "ids": [
+    "b001",
+    "b002",
+    "b030",
+    "b038",
+    "b003",
+    "b016",
+    "b004",
+    "b031"
+   ]
+  },
+  "cancelled_size10": {
+   "page": 1,
+   "pageSize": 10,
+   "effPageSize": 10,
+   "venue": null,
+   "date": null,
+   "status": "cancelled",
+   "total": 5,
+   "ids": [
+    "b007",
+    "b035",
+    "b036",
+    "b037",
+    "b015"
+   ]
+  },
+  "clamp_size200": {
+   "page": 1,
+   "pageSize": 200,
+   "effPageSize": 50,
+   "venue": null,
+   "date": null,
+   "status": null,
+   "total": 40,
+   "ids": [
+    "b001",
+    "b002",
+    "b030",
+    "b038",
+    "b003",
+    "b016",
+    "b004",
+    "b031",
+    "b005",
+    "b006",
+    "b007",
+    "b008",
+    "b035",
+    "b019",
+    "b017",
+    "b009",
+    "b026",
+    "b010",
+    "b022",
+    "b036",
+    "b039",
+    "b037",
+    "b015",
+    "b021",
+    "b027",
+    "b034",
+    "b023",
+    "b011",
+    "b020",
+    "b028",
+    "b033",
+    "b025",
+    "b029",
+    "b013",
+    "b024",
+    "b040",
+    "b012",
+    "b032",
+    "b014",
+    "b018"
+   ]
+  }
+ },
+ "cancel_cases": [
+  {
+   "id": "b001",
+   "venueId": "v1",
+   "date": "2027-01-05",
+   "start": "08:00",
+   "minutesUntilStart": -60,
+   "canCancel": false
+  },
+  {
+   "id": "b002",
+   "venueId": "v2",
+   "date": "2027-01-05",
+   "start": "09:30",
+   "minutesUntilStart": 30,
+   "canCancel": false
+  },
+  {
+   "id": "b003",
+   "venueId": "v3",
+   "date": "2027-01-05",
+   "start": "11:00",
+   "minutesUntilStart": 120,
+   "canCancel": true
+  },
+  {
+   "id": "b004",
+   "venueId": "v4",
+   "date": "2027-01-05",
+   "start": "12:30",
+   "minutesUntilStart": 210,
+   "canCancel": true
+  },
+  {
+   "id": "b005",
+   "venueId": "v5",
+   "date": "2027-01-06",
+   "start": "08:00",
+   "minutesUntilStart": 1380,
+   "canCancel": true
+  },
+  {
+   "id": "b006",
+   "venueId": "v1",
+   "date": "2027-01-06",
+   "start": "09:00",
+   "minutesUntilStart": 1440,
+   "canCancel": true
+  },
+  {
+   "id": "b030",
+   "venueId": "v6",
+   "date": "2027-01-05",
+   "start": "09:30",
+   "minutesUntilStart": 30,
+   "canCancel": false
+  }
+ ],
+ "overlap_pairs": [
+  {
+   "label": "adjacent_touch",
+   "a": [
+    "09:00",
+    "10:00"
+   ],
+   "b": [
+    "10:00",
+    "11:00"
+   ],
+   "overlap": false
+  },
+  {
+   "label": "adjacent_reverse",
+   "a": [
+    "10:00",
+    "11:00"
+   ],
+   "b": [
+    "09:00",
+    "10:00"
+   ],
+   "overlap": false
+  },
+  {
+   "label": "partial",
+   "a": [
+    "09:00",
+    "10:00"
+   ],
+   "b": [
+    "09:30",
+    "10:30"
+   ],
+   "overlap": true
+  },
+  {
+   "label": "contained",
+   "a": [
+    "09:00",
+    "11:00"
+   ],
+   "b": [
+    "09:30",
+    "10:00"
+   ],
+   "overlap": true
+  },
+  {
+   "label": "identical",
+   "a": [
+    "09:00",
+    "10:00"
+   ],
+   "b": [
+    "09:00",
+    "10:00"
+   ],
+   "overlap": true
+  },
+  {
+   "label": "gap",
+   "a": [
+    "09:00",
+    "10:00"
+   ],
+   "b": [
+    "10:30",
+    "11:00"
+   ],
+   "overlap": false
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "mutants_total": 6,
+ "mutants_caught": 6,
+ "mutants": {
+  "m1_closed_interval": {
+   "failed": 2,
+   "passed": 35,
+   "groups_failed": {
+    "F1": 2
+   },
+   "caught": true
+  },
+  "m2_cancel_window": {
+   "failed": 6,
+   "passed": 31,
+   "groups_failed": {
+    "R6": 1,
+    "R7": 1,
+    "F2": 3,
+    "N1": 1
+   },
+   "caught": true
+  },
+  "m3_no_validation": {
+   "failed": 6,
+   "passed": 31,
+   "groups_failed": {
+    "F3": 4,
+    "N2": 1,
+    "N4": 1
+   },
+   "caught": true
+  },
+  "m4_paging": {
+   "failed": 9,
+   "passed": 28,
+   "groups_failed": {
+    "R5": 1,
+    "R6": 1,
+    "F2": 1,
+    "F4": 4,
+    "F5": 1,
+    "N3": 1
+   },
+   "caught": true
+  },
+  "m5_no_dedup": {
+   "failed": 1,
+   "passed": 36,
+   "groups_failed": {
+    "F5": 1
+   },
+   "caught": true
+  },
+  "m6_error_500": {
+   "failed": 4,
+   "passed": 33,
+   "groups_failed": {
+    "R4": 1,
+    "F6": 3
+   },
+   "caught": true
+  }
+ },
+ "variants_total": 2,
+ "variants_full_score": 2,
+ "variants": {
+  "alt_1": {
+   "passed": 37,
+   "failed": 0
+  },
+  "alt_2": {
+   "passed": 37,
+   "failed": 0
+  }
+ }
+}

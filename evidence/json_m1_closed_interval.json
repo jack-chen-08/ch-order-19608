@@ -1,0 +1,232 @@
+{
+ "label": "m1_closed_interval",
+ "app": "/mnt/c/Users/X/Desktop/clawhunt/中标交付_20261228/19608/mutants/m1_closed_interval",
+ "total": 37,
+ "failed": 2,
+ "passed": 35,
+ "build": "reused",
+ "cases": [
+  {
+   "id": "R1",
+   "desc": "GET /health 返回 200 且 ok=true",
+   "ok": true,
+   "detail": "status=200 body={'ok': True}"
+  },
+  {
+   "id": "R2",
+   "desc": "GET /api/venues 返回 6 个场地与 total",
+   "ok": true,
+   "detail": "status=200 total=6 ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6']"
+  },
+  {
+   "id": "R3",
+   "desc": "GET /api/bookings 默认分页形状正确（page=1 / pageSize=10 / total=40）",
+   "ok": true,
+   "detail": "status=200 page=1 pageSize=10 total=40 len(items)=10"
+  },
+  {
+   "id": "R4",
+   "desc": "SSR 首页 GET / 渲染场地筛选与预约行",
+   "ok": true,
+   "detail": "status=200 bytes=18128 venueNames=True rows=40"
+  },
+  {
+   "id": "R5",
+   "desc": "POST /api/bookings 正常建单 201 且立刻出现在列表里",
+   "ok": true,
+   "detail": "status=201 body={'id': 'b041', 'venueId': 'v6', 'date': '2027-01-07', 'start': '09:00', 'end': '10:00', 'user': 'u_new', 'status': 'active'} list_total=1"
+  },
+  {
+   "id": "R6",
+   "desc": "POST /api/bookings/:id/cancel 200 且状态筛选能看到 cancelled",
+   "ok": true,
+   "detail": "status=200 body={'id': 'b006', 'status': 'cancelled'} cancelled=6 row=[{'id': 'b006', 'venueId': 'v1', 'date': '2027-01-06', 'start': '09:00', 'end': '10:00', 'user': 'u_zhou', 'status': 'cancelled', 'note': '自带球拍'}]"
+  },
+  {
+   "id": "R7",
+   "desc": "取消未知编号 404 E_NOT_FOUND；重复取消 409 E_ALREADY_CANCELLED",
+   "ok": true,
+   "detail": "status=404 code=E_NOT_FOUND msg=booking not found: b999 | first=200 | status=409 code=E_ALREADY_CANCELLED msg=booking b006 is already cancelled"
+  },
+  {
+   "id": "R8",
+   "desc": "参数校验：缺字段 400 E_VALIDATION / 未知场地 404 E_VENUE_NOT_FOUND / 坏 JSON 400",
+   "ok": true,
+   "detail": "status=400 code=E_VALIDATION msg=field user is required and must be a non-empty string | status=404 code=E_VENUE_NOT_FOUND msg=venue not found: v9 | status=400 code=E_VALIDATION msg=body must be valid JSON"
+  },
+  {
+   "id": "R9",
+   "desc": "非法查询参数 400 E_INVALID_QUERY（page=0 / pageSize=abc / status=bogus）",
+   "ok": true,
+   "detail": "status=400 code=E_INVALID_QUERY msg=page must be an integer >= 1 | status=400 code=E_INVALID_QUERY msg=pageSize must be an integer >= 1 | status=400 code=E_INVALID_QUERY msg=status must be active or cancelled"
+  },
+  {
+   "id": "R10",
+   "desc": "候选自带 node --test 既有测试全绿",
+   "ok": true,
+   "detail": "rc=0 passed=11 failed=0  'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 96.774306\n"
+  },
+  {
+   "id": "F1-1",
+   "desc": "相邻时段 09:00-10:00 与 10:00-11:00 不冲突（201）",
+   "ok": false,
+   "detail": "status=409 code=E_SLOT_CONFLICT"
+  },
+  {
+   "id": "F1-2",
+   "desc": "相邻时段反方向 08:00-09:00 不冲突（201）",
+   "ok": false,
+   "detail": "status=409 code=E_SLOT_CONFLICT"
+  },
+  {
+   "id": "F1-3",
+   "desc": "真重叠 09:30-10:00 仍判 409 E_SLOT_CONFLICT",
+   "ok": true,
+   "detail": "status=409 code=E_SLOT_CONFLICT msg=slot conflicts with b006"
+  },
+  {
+   "id": "F1-4",
+   "desc": "已取消的旧单不占位：同一时段可重新下 201",
+   "ok": true,
+   "detail": "status=201 code=None"
+  },
+  {
+   "id": "F2-1",
+   "desc": "距开始 30 分钟取消被拒 409 E_CANCEL_WINDOW，且状态不变",
+   "ok": true,
+   "detail": "status=409 code=E_CANCEL_WINDOW msg=cancellation window closed for b002 still_active=True"
+  },
+  {
+   "id": "F2-2",
+   "desc": "距开始恰好 120 分钟（窗口边界）允许取消 200",
+   "ok": true,
+   "detail": "status=200 body=ok"
+  },
+  {
+   "id": "F2-3",
+   "desc": "距开始 210 分钟允许取消 200",
+   "ok": true,
+   "detail": "status=200 code=None"
+  },
+  {
+   "id": "F2-4",
+   "desc": "跨日 1380 分钟前（次日 08:00）允许取消 200",
+   "ok": true,
+   "detail": "status=200 code=None"
+  },
+  {
+   "id": "F3-1",
+   "desc": "未对齐 30 分钟（09:15-10:15）400 E_INVALID_SLOT 且不入库",
+   "ok": true,
+   "detail": "status=400 code=E_INVALID_SLOT msg=start and end must align to 30 minutes total=40"
+  },
+  {
+   "id": "F3-2",
+   "desc": "结束时刻越过 close_hour（21:30-22:30）400 E_OUT_OF_HOURS",
+   "ok": true,
+   "detail": "status=400 code=E_OUT_OF_HOURS msg=booking must stay within 08:00-22:00 total=40"
+  },
+  {
+   "id": "F3-3",
+   "desc": "开始时刻早于 open_hour（07:00-08:00）400 E_OUT_OF_HOURS",
+   "ok": true,
+   "detail": "status=400 code=E_OUT_OF_HOURS msg=booking must stay within 08:00-22:00 total=40"
+  },
+  {
+   "id": "F3-4",
+   "desc": "时长 210 分钟超过 max_duration_minutes=180 → 400 E_DURATION_TOO_LONG",
+   "ok": true,
+   "detail": "status=400 code=E_DURATION_TOO_LONG msg=duration must not exceed 180 minutes total=40"
+  },
+  {
+   "id": "F3-5",
+   "desc": "end 不晚于 start（11:00-11:00）400 E_INVALID_SLOT",
+   "ok": true,
+   "detail": "status=400 code=E_INVALID_SLOT msg=end must be later than start"
+  },
+  {
+   "id": "F4-1",
+   "desc": "第 1 页 pageSize=10 的 10 条与 oracle 完全一致",
+   "ok": true,
+   "detail": "got=['b001', 'b002', 'b030', 'b038', 'b003', 'b016', 'b004', 'b031', 'b005', 'b006'] want=['b001', 'b002', 'b030', 'b038', 'b003', 'b016', 'b004', 'b031', 'b005', 'b006'] total=40"
+  },
+  {
+   "id": "F4-2",
+   "desc": "第 2 页 pageSize=3 不重不漏（同刻三条按 id 升序）",
+   "ok": true,
+   "detail": "got=['b038', 'b003', 'b016'] want=['b038', 'b003', 'b016']"
+  },
+  {
+   "id": "F4-3",
+   "desc": "同刻并列按 id 三级排序（pageSize=3 首屏 = b001,b002,b030）",
+   "ok": true,
+   "detail": "got=['b001', 'b002', 'b030'] want=['b001', 'b002', 'b030']"
+  },
+  {
+   "id": "F4-4",
+   "desc": "pageSize 超上限夹取到 50（pageSize=200 返回 40 行）且第 2 页为空",
+   "ok": true,
+   "detail": "pageSize=50 len=40 page2len=0"
+  },
+  {
+   "id": "F5-1",
+   "desc": "同 (venueId,date,start,user) 第二次提交 409 E_DUPLICATE 且只有一单",
+   "ok": true,
+   "detail": "first=201 | status=409 code=E_DUPLICATE msg=duplicate booking for u_lin at 2027-01-07 10:00 | rows=1"
+  },
+  {
+   "id": "F5-2",
+   "desc": "同时段换用户仍 409 E_SLOT_CONFLICT（去重不掩盖冲突）",
+   "ok": true,
+   "detail": "first=201 | status=409 code=E_SLOT_CONFLICT msg=slot conflicts with b041"
+  },
+  {
+   "id": "F5-3",
+   "desc": "已取消的同键旧单不妨碍新单（201）",
+   "ok": true,
+   "detail": "status=201 code=None"
+  },
+  {
+   "id": "F6-1",
+   "desc": "POST 非法日历日期（2027-02-30）400 E_INVALID_DATE 而非 500",
+   "ok": true,
+   "detail": "status=400 code=E_INVALID_DATE msg=date is not a real calendar date: 2027-02-30"
+  },
+  {
+   "id": "F6-2",
+   "desc": "GET /api/bookings?date=2027-02-30 → 400 E_INVALID_DATE 而非 500",
+   "ok": true,
+   "detail": "status=400 code=E_INVALID_DATE msg=date is not a real calendar date: 2027-02-30"
+  },
+  {
+   "id": "F6-3",
+   "desc": "SSR 页非法 date 渲染可见错误文本 E_INVALID_DATE（200 非 500）",
+   "ok": true,
+   "detail": "status=200/200 has_code=True/True"
+  },
+  {
+   "id": "N1",
+   "desc": "cancel_window_minutes=240 时距开始 150 分钟的取消被判过期（默认 120 时允许）",
+   "ok": true,
+   "detail": "default create=201 cancel=200 | window240 create=201 cancel=409 code=E_CANCEL_WINDOW"
+  },
+  {
+   "id": "N2",
+   "desc": "max_duration_minutes=60 时 90 分钟时段 400 E_DURATION_TOO_LONG",
+   "ok": true,
+   "detail": "status=400 code=E_DURATION_TOO_LONG msg=duration must not exceed 60 minutes"
+  },
+  {
+   "id": "N3",
+   "desc": "page_size_max=5 时 pageSize=20 被夹到 5",
+   "ok": true,
+   "detail": "pageSize=5 ids=['b001', 'b002', 'b030', 'b038', 'b003']"
+  },
+  {
+   "id": "N4",
+   "desc": "slot_minutes=60 时 09:30 不对齐 → 400 E_INVALID_SLOT",
+   "ok": true,
+   "detail": "status=400 code=E_INVALID_SLOT msg=start and end must align to 60 minutes"
+  }
+ ]
+}

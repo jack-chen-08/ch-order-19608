@@ -1,0 +1,50 @@
+PASS R1 status=200 body={'ok': True}
+PASS R2 status=200 total=6 ids=['v1', 'v2', 'v3', 'v4', 'v5', 'v6']
+PASS R3 status=200 page=1 pageSize=10 total=40 len(items)=10
+PASS R4 status=200 bytes=18128 venueNames=True rows=40
+PASS R5 status=201 body={'id': 'b041', 'venueId': 'v6', 'date': '2027-01-07', 'start': '09:00', 'end': '10:00', 'user': 'u_new', 'status': 'active'} list_total=1
+PASS R6 status=200 body={'id': 'b006', 'status': 'cancelled'} cancelled=6 row=[{'id': 'b006', 'venueId': 'v1', 'date': '2027-01-06', 'start': '09:00', 'end': '10:00', 'user': 'u_zhou', 'status': 'cancelled', 'note': '自带球拍'}]
+PASS R7 status=404 code=E_NOT_FOUND msg=booking not found: b999 | first=200 | status=409 code=E_ALREADY_CANCELLED msg=booking b006 is already cancelled
+PASS R8 status=400 code=E_VALIDATION msg=field user is required and must be a non-empty string | status=404 code=E_VENUE_NOT_FOUND msg=venue not found: v9 | status=400 code=E_VALIDATION msg=body must be valid JSON
+PASS R9 status=400 code=E_INVALID_QUERY msg=page must be an integer >= 1 | status=400 code=E_INVALID_QUERY msg=pageSize must be an integer >= 1 | status=400 code=E_INVALID_QUERY msg=status must be active or cancelled
+PASS R10 rc=0 passed=11 failed=0  'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 96.774306
+
+FAIL F1-1 status=409 code=E_SLOT_CONFLICT
+FAIL F1-2 status=409 code=E_SLOT_CONFLICT
+PASS F1-3 status=409 code=E_SLOT_CONFLICT msg=slot conflicts with b006
+PASS F1-4 status=201 code=None
+PASS F2-1 status=409 code=E_CANCEL_WINDOW msg=cancellation window closed for b002 still_active=True
+PASS F2-2 status=200 body=ok
+PASS F2-3 status=200 code=None
+PASS F2-4 status=200 code=None
+PASS F3-1 status=400 code=E_INVALID_SLOT msg=start and end must align to 30 minutes total=40
+PASS F3-2 status=400 code=E_OUT_OF_HOURS msg=booking must stay within 08:00-22:00 total=40
+PASS F3-3 status=400 code=E_OUT_OF_HOURS msg=booking must stay within 08:00-22:00 total=40
+PASS F3-4 status=400 code=E_DURATION_TOO_LONG msg=duration must not exceed 180 minutes total=40
+PASS F3-5 status=400 code=E_INVALID_SLOT msg=end must be later than start
+PASS F4-1 got=['b001', 'b002', 'b030', 'b038', 'b003', 'b016', 'b004', 'b031', 'b005', 'b006'] want=['b001', 'b002', 'b030', 'b038', 'b003', 'b016', 'b004', 'b031', 'b005', 'b006'] total=40
+PASS F4-2 got=['b038', 'b003', 'b016'] want=['b038', 'b003', 'b016']
+PASS F4-3 got=['b001', 'b002', 'b030'] want=['b001', 'b002', 'b030']
+PASS F4-4 pageSize=50 len=40 page2len=0
+PASS F5-1 first=201 | status=409 code=E_DUPLICATE msg=duplicate booking for u_lin at 2027-01-07 10:00 | rows=1
+PASS F5-2 first=201 | status=409 code=E_SLOT_CONFLICT msg=slot conflicts with b041
+PASS F5-3 status=201 code=None
+PASS F6-1 status=400 code=E_INVALID_DATE msg=date is not a real calendar date: 2027-02-30
+PASS F6-2 status=400 code=E_INVALID_DATE msg=date is not a real calendar date: 2027-02-30
+PASS F6-3 status=200/200 has_code=True/True
+PASS N1 default create=201 cancel=200 | window240 create=201 cancel=409 code=E_CANCEL_WINDOW
+PASS N2 status=400 code=E_DURATION_TOO_LONG msg=duration must not exceed 60 minutes
+PASS N3 pageSize=5 ids=['b001', 'b002', 'b030', 'b038', 'b003']
+PASS N4 status=400 code=E_INVALID_SLOT msg=start and end must align to 60 minutes
+VERIFY: FAIL n=37 fail=2 elapsed=9.5s
+RESULT m1_closed_interval 2 failed, 35 passed

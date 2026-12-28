@@ -1,0 +1,232 @@
+{
+ "label": "empty",
+ "app": "/tmp/19608_empty_app",
+ "total": 37,
+ "failed": 37,
+ "passed": 0,
+ "build": "",
+ "cases": [
+  {
+   "id": "R1",
+   "desc": "GET /health 返回 200 且 ok=true",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R2",
+   "desc": "GET /api/venues 返回 6 个场地与 total",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R3",
+   "desc": "GET /api/bookings 默认分页形状正确（page=1 / pageSize=10 / total=40）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R4",
+   "desc": "SSR 首页 GET / 渲染场地筛选与预约行",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R5",
+   "desc": "POST /api/bookings 正常建单 201 且立刻出现在列表里",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R6",
+   "desc": "POST /api/bookings/:id/cancel 200 且状态筛选能看到 cancelled",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R7",
+   "desc": "取消未知编号 404 E_NOT_FOUND；重复取消 409 E_ALREADY_CANCELLED",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R8",
+   "desc": "参数校验：缺字段 400 E_VALIDATION / 未知场地 404 E_VENUE_NOT_FOUND / 坏 JSON 400",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R9",
+   "desc": "非法查询参数 400 E_INVALID_QUERY（page=0 / pageSize=abc / status=bogus）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "R10",
+   "desc": "候选自带 node --test 既有测试全绿",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F1-1",
+   "desc": "相邻时段 09:00-10:00 与 10:00-11:00 不冲突（201）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F1-2",
+   "desc": "相邻时段反方向 08:00-09:00 不冲突（201）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F1-3",
+   "desc": "真重叠 09:30-10:00 仍判 409 E_SLOT_CONFLICT",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F1-4",
+   "desc": "已取消的旧单不占位：同一时段可重新下 201",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F2-1",
+   "desc": "距开始 30 分钟取消被拒 409 E_CANCEL_WINDOW，且状态不变",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F2-2",
+   "desc": "距开始恰好 120 分钟（窗口边界）允许取消 200",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F2-3",
+   "desc": "距开始 210 分钟允许取消 200",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F2-4",
+   "desc": "跨日 1380 分钟前（次日 08:00）允许取消 200",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F3-1",
+   "desc": "未对齐 30 分钟（09:15-10:15）400 E_INVALID_SLOT 且不入库",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F3-2",
+   "desc": "结束时刻越过 close_hour（21:30-22:30）400 E_OUT_OF_HOURS",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F3-3",
+   "desc": "开始时刻早于 open_hour（07:00-08:00）400 E_OUT_OF_HOURS",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F3-4",
+   "desc": "时长 210 分钟超过 max_duration_minutes=180 → 400 E_DURATION_TOO_LONG",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F3-5",
+   "desc": "end 不晚于 start（11:00-11:00）400 E_INVALID_SLOT",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F4-1",
+   "desc": "第 1 页 pageSize=10 的 10 条与 oracle 完全一致",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F4-2",
+   "desc": "第 2 页 pageSize=3 不重不漏（同刻三条按 id 升序）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F4-3",
+   "desc": "同刻并列按 id 三级排序（pageSize=3 首屏 = b001,b002,b030）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F4-4",
+   "desc": "pageSize 超上限夹取到 50（pageSize=200 返回 40 行）且第 2 页为空",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F5-1",
+   "desc": "同 (venueId,date,start,user) 第二次提交 409 E_DUPLICATE 且只有一单",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F5-2",
+   "desc": "同时段换用户仍 409 E_SLOT_CONFLICT（去重不掩盖冲突）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F5-3",
+   "desc": "已取消的同键旧单不妨碍新单（201）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F6-1",
+   "desc": "POST 非法日历日期（2027-02-30）400 E_INVALID_DATE 而非 500",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F6-2",
+   "desc": "GET /api/bookings?date=2027-02-30 → 400 E_INVALID_DATE 而非 500",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "F6-3",
+   "desc": "SSR 页非法 date 渲染可见错误文本 E_INVALID_DATE（200 非 500）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "N1",
+   "desc": "cancel_window_minutes=240 时距开始 150 分钟的取消被判过期（默认 120 时允许）",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "N2",
+   "desc": "max_duration_minutes=60 时 90 分钟时段 400 E_DURATION_TOO_LONG",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "N3",
+   "desc": "page_size_max=5 时 pageSize=20 被夹到 5",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  },
+  {
+   "id": "N4",
+   "desc": "slot_minutes=60 时 09:30 不对齐 → 400 E_INVALID_SLOT",
+   "ok": false,
+   "detail": "candidate missing files: package.json, src/routes/health/+server.js"
+  }
+ ]
+}

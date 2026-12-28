@@ -1,0 +1,1090 @@
+{
+ "targets": [
+  {
+   "label": "initial",
+   "app": "02_starter",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 12,
+   "failed": 25,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 1
+    },
+    "R6": {
+     "total": 1,
+     "failed": 1
+    },
+    "R7": {
+     "total": 1,
+     "failed": 1
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 2
+    },
+    "F2": {
+     "total": 4,
+     "failed": 4
+    },
+    "F3": {
+     "total": 5,
+     "failed": 4
+    },
+    "F4": {
+     "total": 4,
+     "failed": 4
+    },
+    "F5": {
+     "total": 3,
+     "failed": 1
+    },
+    "F6": {
+     "total": 3,
+     "failed": 3
+    },
+    "N1": {
+     "total": 1,
+     "failed": 1
+    },
+    "N2": {
+     "total": 1,
+     "failed": 1
+    },
+    "N3": {
+     "total": 1,
+     "failed": 1
+    },
+    "N4": {
+     "total": 1,
+     "failed": 1
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "built"
+  },
+  {
+   "label": "reference",
+   "app": "03_reference",
+   "expect_exit": 0,
+   "exit": 0,
+   "total": 37,
+   "passed": 37,
+   "failed": 0,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "empty",
+   "app": "@empty",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 0,
+   "failed": 37,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 1
+    },
+    "R2": {
+     "total": 1,
+     "failed": 1
+    },
+    "R3": {
+     "total": 1,
+     "failed": 1
+    },
+    "R4": {
+     "total": 1,
+     "failed": 1
+    },
+    "R5": {
+     "total": 1,
+     "failed": 1
+    },
+    "R6": {
+     "total": 1,
+     "failed": 1
+    },
+    "R7": {
+     "total": 1,
+     "failed": 1
+    },
+    "R8": {
+     "total": 1,
+     "failed": 1
+    },
+    "R9": {
+     "total": 1,
+     "failed": 1
+    },
+    "R10": {
+     "total": 1,
+     "failed": 1
+    },
+    "F1": {
+     "total": 4,
+     "failed": 4
+    },
+    "F2": {
+     "total": 4,
+     "failed": 4
+    },
+    "F3": {
+     "total": 5,
+     "failed": 5
+    },
+    "F4": {
+     "total": 4,
+     "failed": 4
+    },
+    "F5": {
+     "total": 3,
+     "failed": 3
+    },
+    "F6": {
+     "total": 3,
+     "failed": 3
+    },
+    "N1": {
+     "total": 1,
+     "failed": 1
+    },
+    "N2": {
+     "total": 1,
+     "failed": 1
+    },
+    "N3": {
+     "total": 1,
+     "failed": 1
+    },
+    "N4": {
+     "total": 1,
+     "failed": 1
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": ""
+  },
+  {
+   "label": "m1_closed_interval",
+   "app": "mutants/m1_closed_interval",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 35,
+   "failed": 2,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 2
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "m2_cancel_window",
+   "app": "mutants/m2_cancel_window",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 31,
+   "failed": 6,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 1
+    },
+    "R7": {
+     "total": 1,
+     "failed": 1
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 3
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 1
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "m3_no_validation",
+   "app": "mutants/m3_no_validation",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 31,
+   "failed": 6,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 4
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 1
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 1
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "m4_paging",
+   "app": "mutants/m4_paging",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 28,
+   "failed": 9,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 1
+    },
+    "R6": {
+     "total": 1,
+     "failed": 1
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 1
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 4
+    },
+    "F5": {
+     "total": 3,
+     "failed": 1
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 1
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "m5_no_dedup",
+   "app": "mutants/m5_no_dedup",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 36,
+   "failed": 1,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 1
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "m6_error_500",
+   "app": "mutants/m6_error_500",
+   "expect_exit": 1,
+   "exit": 1,
+   "total": 37,
+   "passed": 33,
+   "failed": 4,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 1
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 3
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "alt_1",
+   "app": "variants/alt_1",
+   "expect_exit": 0,
+   "exit": 0,
+   "total": 37,
+   "passed": 37,
+   "failed": 0,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  },
+  {
+   "label": "alt_2",
+   "app": "variants/alt_2",
+   "expect_exit": 0,
+   "exit": 0,
+   "total": 37,
+   "passed": 37,
+   "failed": 0,
+   "groups": {
+    "R1": {
+     "total": 1,
+     "failed": 0
+    },
+    "R2": {
+     "total": 1,
+     "failed": 0
+    },
+    "R3": {
+     "total": 1,
+     "failed": 0
+    },
+    "R4": {
+     "total": 1,
+     "failed": 0
+    },
+    "R5": {
+     "total": 1,
+     "failed": 0
+    },
+    "R6": {
+     "total": 1,
+     "failed": 0
+    },
+    "R7": {
+     "total": 1,
+     "failed": 0
+    },
+    "R8": {
+     "total": 1,
+     "failed": 0
+    },
+    "R9": {
+     "total": 1,
+     "failed": 0
+    },
+    "R10": {
+     "total": 1,
+     "failed": 0
+    },
+    "F1": {
+     "total": 4,
+     "failed": 0
+    },
+    "F2": {
+     "total": 4,
+     "failed": 0
+    },
+    "F3": {
+     "total": 5,
+     "failed": 0
+    },
+    "F4": {
+     "total": 4,
+     "failed": 0
+    },
+    "F5": {
+     "total": 3,
+     "failed": 0
+    },
+    "F6": {
+     "total": 3,
+     "failed": 0
+    },
+    "N1": {
+     "total": 1,
+     "failed": 0
+    },
+    "N2": {
+     "total": 1,
+     "failed": 0
+    },
+    "N3": {
+     "total": 1,
+     "failed": 0
+    },
+    "N4": {
+     "total": 1,
+     "failed": 0
+    }
+   },
+   "as_expected": true,
+   "elapsed_build": "reused"
+  }
+ ],
+ "repeat": {
+  "exit": 0,
+  "passed": 37,
+  "failed": 0,
+  "identical_verdicts": true
+ },
+ "four_state": {
+  "initial": {
+   "passed": 12,
+   "failed": 25,
+   "exit": 1
+  },
+  "reference": {
+   "passed": 37,
+   "failed": 0,
+   "exit": 0
+  },
+  "empty": {
+   "passed": 0,
+   "failed": 37,
+   "exit": 1
+  },
+  "m1_closed_interval": {
+   "passed": 35,
+   "failed": 2,
+   "exit": 1
+  },
+  "m2_cancel_window": {
+   "passed": 31,
+   "failed": 6,
+   "exit": 1
+  },
+  "m3_no_validation": {
+   "passed": 31,
+   "failed": 6,
+   "exit": 1
+  },
+  "m4_paging": {
+   "passed": 28,
+   "failed": 9,
+   "exit": 1
+  },
+  "m5_no_dedup": {
+   "passed": 36,
+   "failed": 1,
+   "exit": 1
+  },
+  "m6_error_500": {
+   "passed": 33,
+   "failed": 4,
+   "exit": 1
+  },
+  "alt_1": {
+   "passed": 37,
+   "failed": 0,
+   "exit": 0
+  },
+  "alt_2": {
+   "passed": 37,
+   "failed": 0,
+   "exit": 0
+  }
+ }
+}

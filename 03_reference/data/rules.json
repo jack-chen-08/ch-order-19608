@@ -1,0 +1,10 @@
+{
+ "timezone_offset": "+08:00",
+ "open_hour": "08:00",
+ "close_hour": "22:00",
+ "slot_minutes": 30,
+ "max_duration_minutes": 180,
+ "cancel_window_minutes": 120,
+ "page_size_default": 10,
+ "page_size_max": 50
+}
